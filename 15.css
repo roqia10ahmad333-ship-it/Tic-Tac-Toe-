@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #eae7e7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: #64463a;
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid #f0edeb;
+    box-shadow: 0 25px 50px rgba(237, 234, 234, 0.9);
+    max-width: 550px;
+    width: 100%;
+}
+
+/* ----- شاشة الإعداد ----- */
+.setup-screen {
+    text-align: center;
+}
+.setup-screen h1 {
+    font-size: 42px;
+    background: linear-gradient(135deg, #f97316, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+.setup-screen p {
+    color: #a88b7a;
+    margin-bottom: 25px;
+}
+.setup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.input-group {
+    text-align: left;
+}
+.input-group label {
+    display: block;
+    color: #f0e3d9;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+.input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid #2d221c;
+    background: #0b0a0a;
+    color: #f0e3d9;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+.input-group input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.1);
+}
+
+/* ----- الأزرار العامة ----- */
+.btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 60px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn.primary {
+    background: linear-gradient(135deg, #0b3357, #7d3209);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(237, 235, 233, 0.3);
+    width: 100%;
+}
+.btn.primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 35px rgba(239, 238, 237, 0.5);
+}
+.btn.secondary {
+    background: transparent;
+    border: 1px solid #4a3528;
+    color: #a88b7a;
+}
+.btn.secondary:hover {
+    border-color: #f97316;
+    color: #f0e3d9;
+}
+.btn.danger {
+    background: transparent;
+    border: 1px solid #4a3528;
+    color: #f87171;
+}
+.btn.danger:hover {
+    border-color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+}
+
+/* ----- شاشة اللعبة ----- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fbbf24;
+}
+.status {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fbbf24;
+    min-width: 140px;
+    text-align: right;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    background: #0b0a0a;
+    padding: 12px 20px;
+    border-radius: 60px;
+    border: 1px solid #2d221c;
+    margin-bottom: 25px;
+}
+.score {
+    font-size: 16px;
+    font-weight: bold;
+    color: #a88b7a;
+}
+.score span:last-child {
+    font-size: 22px;
+    color: #f0e3d9;
+}
+.x-score span:last-child { color: #f97316; }
+.o-score span:last-child { color: #4ade80; }
+
+/* شبكة 3x3 */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+.cell {
+    background: #0b0a0a;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    border: 2px solid #2d221c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 64px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #f0e3d9;
+    user-select: none;
+}
+.cell:hover {
+    border-color: #f97316;
+}
+.cell.x {
+    color: #f97316;
+    text-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+}
+.cell.o {
+    color: #4ade80;
+    text-shadow: 0 0 30px rgba(74, 222, 128, 0.3);
+}
+
+/* تأثير الفوز (خط على النص + توهج) */
+.cell.win {
+    background: rgba(251, 191, 36, 0.1);
+    border-color: #fbbf24;
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.15);
+    transform: scale(1.03);
+}
+.cell.win .x, 
+.cell.win .o {
+    text-decoration: line-through;
+    text-decoration-color: #fbbf24;
+    text-decoration-thickness: 4px;
+}
+.actions {
+    display: flex;
+    gap: 12px;
+}
+.actions .btn {
+    flex: 1;
+    text-align: center;
+}

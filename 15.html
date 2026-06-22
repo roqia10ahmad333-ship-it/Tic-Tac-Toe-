@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XO - Players Battle</title>
+    <link rel="stylesheet" href="15.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- شاشة تسجيل الأسماء -->
+        <div id="setupScreen" class="setup-screen">
+            <h1>⚔️ X O Battle</h1>
+            <p>Enter players' names to start</p>
+            <div class="setup-form">
+                <div class="input-group">
+                    <label>🔶 Player 1 (X)</label>
+                    <input type="text" id="player1Name" placeholder="e.g. Ahmed" value="Ahmed">
+                </div>
+                <div class="input-group">
+                    <label>🟢 Player 2 (O)</label>
+                    <input type="text" id="player2Name" placeholder="e.g. Sara" value="Sara">
+                </div>
+                <button id="startGameBtn" class="btn primary"> Start Game</button>
+            </div>
+        </div>
+
+        <!-- شاشة اللعبة (تظهر بعد الضغط على Start) -->
+        <div id="gameScreen" style="display: none;">
+            <header>
+                <div class="logo">⚔️ X O </div>
+                <div class="status" id="status">Player X's Turn</div>
+            </header>
+
+            <!-- لوحة النتائج -->
+            <div class="scoreboard">
+                <div class="score x-score">🔶 <span id="p1NameDisplay">P1</span>: <span id="p1Score">0</span></div>
+                <div class="score o-score">🟢 <span id="p2NameDisplay">P2</span>: <span id="p2Score">0</span></div>
+            </div>
+
+            <!-- شبكة اللعبة -->
+            <div class="board" id="board"></div>
+
+            <!-- أزرار التحكم -->
+            <div class="actions">
+                <button id="aiBtn" class="btn secondary">Play VS Compter</button>
+                <button id="nextRoundBtn" class="btn secondary"> Next Round</button>
+                <button id="resetGameBtn" class="btn danger">Reset Scores</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="15.js"></script>
+</body>
+</html>
